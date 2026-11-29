@@ -53,6 +53,8 @@ import java.util.List;
 @Mod(Ccnix.ID)
 public final class Ccnix {
     public static final String ID = "ccnix";
+    /** This mod's version (mod_version), for /ccnix; set as the mod loads. */
+    static String version = "?";
 
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
@@ -73,6 +75,7 @@ public final class Ccnix {
         BLOCK_ENTITIES.register("gateway", () -> BlockEntityType.Builder.of(GatewayBlockEntity::new, GATEWAY.get()).build(null));
 
     public Ccnix(IEventBus bus, ModContainer container) {
+        version = container.getModInfo().getVersion().toString();
         BLOCKS.register(bus);
         // (it was the Network Tester before 0.23.0: one of those is a configurator now)
         ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath(ID, "network_tester"), NETWORK_CONFIGURATOR.getId());

@@ -39,7 +39,7 @@ import static net.minecraft.commands.Commands.literal;
  * /ccnix: what the ROM and the gateway are doing (permission level 2), and for ops (level 3): the gateway's routes,
  * port forwards (NAT mode) and a ROM update.
  * <pre>
- *   /ccnix                                  the ROM, then the gateway
+ *   /ccnix                                  the mod's version, the ROM, then the gateway
  *   /ccnix route                            the gateway's routes, and in TUN mode the server's into the device
  *   /ccnix route add &lt;net/len&gt; via &lt;router&gt;  (gateway.opRoutes or singleplayer, no larger than gateway.opMaxSubnet)
  *   /ccnix route del &lt;net/len&gt;
@@ -127,7 +127,7 @@ final class CcnixCommand {
         return 0;
     }
 
-    /** What /ccnix shows: the ROM, then the gateway. */
+    /** What /ccnix shows: the mod's version, the ROM, then the gateway. */
     private static List<String> status() {
         var out = romStatus();
         for (var line : Service.status()) out.add("gateway: " + line);
@@ -136,6 +136,8 @@ final class CcnixCommand {
 
     private static List<String> romStatus() {
         var out = new ArrayList<String>();
+        // (which jar runs: a tester can't tell it from the ROM's line, #34)
+        out.add("ccnix mod " + Ccnix.version);
         Rom rom = RomPack.current();
         if (rom == null) {
             out.add("ROM: not loaded");
