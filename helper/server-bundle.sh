@@ -10,9 +10,9 @@
 #
 # The bundle holds mods/, config/ and defaultconfigs/ for the server's
 # folder: the instance's mods less the ones a dedicated server can't load
-# (CLIENT_ONLY below), less any CC: Tweaked older than 1.120 (a pack update
-# lists one beside the newer jar, which NeoForge would ignore anyway; ccnix
-# and the pack's Advanced Peripherals need 1.120 and 1.119), and build/libs' ccnix jar.
+# (CLIENT_ONLY below), less any CC: Tweaked older than 1.120 or than another
+# CC: Tweaked jar beside it (NeoForge would ignore it anyway; ccnix and the
+# pack's Advanced Peripherals need 1.120 and 1.119), and build/libs' ccnix jar.
 # Runs in Git Bash on Windows or on Linux; build the mod first.
 #
 # The bundle holds other authors' mods and configs under their own
@@ -33,12 +33,16 @@ jar=$(ls "$here"/build/libs/ccnix-*.jar 2>/dev/null | grep -v -- '-sources' | so
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/mods"
+# (DMA 1.6 ships CC: Tweaked 1.122.0 itself, so an instance that kept the 1.120.2 jar
+# added for 1.5 has two: only the newest goes in, as NeoForge would load only it)
+newest_cc=$(ls "$inst"/mods | grep '^cc-tweaked-.*\.jar$' | sort -V | tail -1)
 for f in "$inst"/mods/*.jar; do
     n=$(basename "$f")
     skip=
     for p in $CLIENT_ONLY; do case $n in "$p"*) skip="client-only";; esac; done
     case $n in
         cc-tweaked-*-forge-1.1[01][0-9].*) skip="CC: Tweaked older than 1.120";;
+        cc-tweaked-*) [ "$n" = "$newest_cc" ] || skip="an older CC: Tweaked beside $newest_cc";;
         ccnix-*) skip="the instance's own ccnix (the built one goes in)";;
     esac
     if [ -n "$skip" ]; then echo "  left out: $n ($skip)"; else cp "$f" "$tmp/mods/"; fi

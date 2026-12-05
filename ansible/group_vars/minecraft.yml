@@ -1,5 +1,5 @@
-# The server: the dma.space pack (DMA 1.5) with the ccnix mod.
-neoforge_version: "21.1.256"
+# The server: the dma.space pack (DMA 1.6) with the ccnix mod.
+neoforge_version: "21.1.268"
 java_package: openjdk-21-jre-headless      # NeoForge 1.21.1 wants Java 21 exactly
 
 minecraft_user: minecraft                  # runs the server, and the gateway's helper under it
