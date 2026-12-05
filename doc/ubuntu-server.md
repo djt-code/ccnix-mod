@@ -5,9 +5,11 @@ mod, your desktop's CurseForge instance as the client, and then a CC
 network behind a CC router on a VLAN, reached from the VM with `ping`,
 `telnet` and `nc`.
 
-Versions, from the pack (DMA 1.5, 2026-10-30): Minecraft 1.21.1, NeoForge
-21.1.256, Java 21, CC: Tweaked 1.120.2. The server's mod set below was
-booted to "Done" with ccnix in it before this was written.
+Versions, from the pack (DMA 1.6, 2026-12-01): Minecraft 1.21.1, NeoForge
+21.1.268, Java 21, CC: Tweaked 1.122.0. The server's mod set below was
+booted to "Done" with ccnix in it before this was written (DMA 1.5 had
+NeoForge 21.1.256; a client on another NeoForge than the server's is
+turned away with "Incompatible client! Please use NeoForge ...").
 
 Where it says **desktop**, that's Git Bash on Windows; **VM** is a root
 shell unless it says `minecraft`.
@@ -22,9 +24,14 @@ after section 2's bundle, `ansible/run-on-host.sh` (or `ansible-playbook
 site.yml`) does them, with the server as the `minecraft` service
 (`mc-console`, `mc-cmd`). What follows is what it does, by hand.
 
-## 1. The client: CC: Tweaked 1.120.2, and ccnix
+## 1. The client: CC: Tweaked 1.120 or later, and ccnix
 
-The pack lists CC: Tweaked **1.113.1**, but its own Advanced Peripherals
+**DMA 1.6 ships CC: Tweaked 1.122.0** in its own `mods/`, so step 1 below
+is only for DMA 1.5 and older; an instance updated from 1.5 that kept the
+1.120.2 jar loads 1.122.0 (the highest), and `server-bundle.sh` takes only
+the newest. Step 2 (ccnix) stands.
+
+DMA 1.5 lists CC: Tweaked **1.113.1**, but its own Advanced Peripherals
 needs 1.119 or later and cc_sable 1.117.1 or later (ccnix: 1.120). What
 saves it is `cc-tweaked-1.21.1-forge-1.120.2.jar` beside it in `mods/`:
 with two jars of one mod, NeoForge loads the highest version and ignores
@@ -145,8 +152,8 @@ install -d -o minecraft -g minecraft /srv/minecraft/server
 cd /srv/minecraft/server
 tar -xzf /root/server-bundle.tar.gz && chown -R minecraft:minecraft .
 su minecraft -c '
-  curl -sLO https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.256/neoforge-21.1.256-installer.jar
-  java -jar neoforge-21.1.256-installer.jar --install-server . && rm neoforge-21.1.256-installer.jar*
+  curl -sLO https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar
+  java -jar neoforge-21.1.268-installer.jar --install-server . && rm neoforge-21.1.268-installer.jar*
   echo eula=true > eula.txt
   echo "-Xms4G -Xmx6G" > user_jvm_args.txt
 '
